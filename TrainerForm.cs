@@ -14,49 +14,49 @@ public partial class TrainerForm : Form
     private readonly string[] buttonLabels;
     private readonly Color[] buttonOffColors;
 
-    private const int FeatureCount = 21;
-    private const int ResetHotkeyId = FeatureCount + 1;
-
-    private readonly bool[] registered = new bool[ResetHotkeyId + 1];
-    private readonly bool[] wasDown = new bool[ResetHotkeyId + 1];
-    private readonly bool[] previousEnabled = new bool[FeatureCount + 1];
+    private readonly bool[] registered = new bool[25];
+    private readonly bool[] wasDown = new bool[25];
+    private readonly bool[] previousEnabled = new bool[24];
 
     private Button btnRefillBoatFuel = null!;
     private Button btnUnlimitedBoatFuel = null!;
     private Button btnUnlimitedBoatElectricity = null!;
     private Button btnMaximumBoatThrottle = null!;
-
     private Button btnFreezeHumanSeedDecay = null!;
+
+    //Cold
+    private Button btnPreventHypothermia = null!;
+    private Button btnHoldTemperature = null!;
+
     private static readonly Keys[] hotkeys =
-  {
-    Keys.None,
+    {
+        Keys.None,
+        Keys.NumPad1,
+        Keys.NumPad2,
+        Keys.NumPad3,
+        Keys.NumPad4,
+        Keys.NumPad5,
+        Keys.NumPad6,
+        Keys.NumPad7,
+        Keys.NumPad8,
+        Keys.NumPad9,
+        Keys.NumPad0,
+        Keys.Add,
+        Keys.Subtract,
+        Keys.Multiply,
+        Keys.Divide,
+        Keys.NumPad1,
+        Keys.NumPad2,
+        Keys.NumPad3,
+        Keys.NumPad4,
+        Keys.NumPad5,
+        Keys.NumPad6,
+        Keys.NumPad7,
+        Keys.NumPad8, // 22 - Prevent hypothermia
+        Keys.NumPad9, // 23 - Hold temperature
+        Keys.Home
+    };
 
-    Keys.NumPad1,
-    Keys.NumPad2,
-    Keys.NumPad3,
-    Keys.NumPad4,
-    Keys.NumPad5,
-    Keys.NumPad6,
-    Keys.NumPad7,
-    Keys.NumPad8,
-    Keys.NumPad9,
-    Keys.NumPad0,
-
-    Keys.Add,
-    Keys.Subtract,
-    Keys.Multiply,
-    Keys.Divide,
-
-    Keys.NumPad1,
-    Keys.NumPad2,
-    Keys.NumPad3,
-    Keys.NumPad4,
-    Keys.NumPad5,
-    Keys.NumPad6,
-    Keys.NumPad7,
-
-    Keys.Home
-};
     private volatile Game? game;
     private Task? worker;
     private volatile bool closing;
@@ -72,11 +72,7 @@ public partial class TrainerForm : Form
 
         InitializeBoatFeatures();
 
-
         btnFreeCrafting.Text = "Free & Instant Crafting   [OFF]";
-        subtitleLabel.Text = $"v7  •  Plus {FeatureCount} Trainer";
-        footerCredit.Text = "xDPx  |  v7";
-        Text = "The Last Caretaker | Offline Trainer v7";
 
         buttons = new Button[]
         {
@@ -101,11 +97,10 @@ public partial class TrainerForm : Form
             btnUnlimitedBoatFuel,
             btnUnlimitedBoatElectricity,
             btnMaximumBoatThrottle,
-            btnFreezeHumanSeedDecay
+            btnFreezeHumanSeedDecay,
+            btnPreventHypothermia,
+            btnHoldTemperature
         };
-
-
-
 
         buttonLabels = Array.ConvertAll(
             buttons,
@@ -116,13 +111,6 @@ public partial class TrainerForm : Form
 
         buttonOffColors = Array.ConvertAll(
             buttons, button => button.BackColor);
-
-
-        for (int i = 1; i < buttons.Length; i++)
-        {
-            buttons[i].Enabled = false;
-            buttons[i].Text = LabelFor(i, false);
-        }
 
         trkWalk.ValueChanged += (_, _) => UpdateSliderValues();
         trkSwim.ValueChanged += (_, _) => UpdateSliderValues();
@@ -136,103 +124,93 @@ public partial class TrainerForm : Form
 
     private void InitializeBoatFeatures()
     {
-        body.SuspendLayout();
         features.SuspendLayout();
 
         try
         {
-            float rowHeight = features.RowStyles[16].Height;
-            float resetHeight = features.RowStyles[17].Height;
-
-            features.RowCount = 23;
+            features.RowCount = 26;
+            features.AutoScroll = true;
 
             while (features.RowStyles.Count > 17)
-            {
                 features.RowStyles.RemoveAt(
                     features.RowStyles.Count - 1);
-            }
 
-            for (int i = 17; i <= FeatureCount; i++)
+            for (int i = 0; i < 7; i++)
             {
                 features.RowStyles.Add(
-                    new RowStyle(SizeType.Absolute, rowHeight));
+                    new RowStyle(SizeType.Absolute, 36F));
             }
 
             features.RowStyles.Add(
-                new RowStyle(SizeType.Absolute, resetHeight));
+                new RowStyle(SizeType.Absolute, 48F));
 
-            features.SetRow(hotkeyHome, ResetHotkeyId);
-            features.SetRow(btnReset, ResetHotkeyId);
+            features.RowStyles.Add(
+                new RowStyle(SizeType.Percent, 100F));
+
+            features.SetRow(hotkeyHome, 24);
+            features.SetRow(btnReset, 24);
 
             btnRefillBoatFuel = AddBoatFeature(
                 17,
                 nameof(btnRefillBoatFuel),
                 "Refill Boat Fuel",
-                "CTRL + NUM 3",
+                "Ctrl + Num 3",
                 17);
 
             btnUnlimitedBoatFuel = AddBoatFeature(
                 18,
                 nameof(btnUnlimitedBoatFuel),
                 "Unlimited Boat Fuel",
-                "CTRL + NUM 4",
+                "Ctrl + Num 4",
                 18);
 
             btnUnlimitedBoatElectricity = AddBoatFeature(
                 19,
                 nameof(btnUnlimitedBoatElectricity),
                 "Unlimited Boat Electricity",
-                "CTRL + NUM 5",
+                "Ctrl + Num 5",
                 19);
 
             btnMaximumBoatThrottle = AddBoatFeature(
                 20,
                 nameof(btnMaximumBoatThrottle),
                 "Maximum Boat Throttle",
-                "CTRL + NUM 6",
+                "Ctrl + Num 6",
                 20);
 
             btnFreezeHumanSeedDecay = AddBoatFeature(
                 21,
                 nameof(btnFreezeHumanSeedDecay),
-                "Freeze Human Seed Decay",
-                "CTRL + NUM 7",
+                "Unlimited Human Seed Lifetime",
+                "Ctrl + Num 7",
                 21);
 
-            // Use a dedicated scrolling container so all
-            // feature rows retain their original height.
+            btnPreventHypothermia = AddBoatFeature(
+                22,
+                nameof(btnPreventHypothermia),
+                "Prevent Hypothermia",
+                "Ctrl + Num 8",
+                22);
 
-            var scrollPanel = new Panel
-            {
-                Name = "featureScrollPanel",
-                Dock = DockStyle.Fill,
-                AutoScroll = true,
-                BackColor = features.BackColor,
-                Margin = new Padding(0)
-            };
-
-            body.Controls.Remove(features);
-
-            features.AutoScroll = false;
-            features.AutoSize = true;
-            features.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            features.Dock = DockStyle.Top;
-
-            scrollPanel.Controls.Add(features);
-            body.Controls.Add(scrollPanel, 1, 0);
+            btnHoldTemperature = AddBoatFeature(
+                23,
+                nameof(btnHoldTemperature),
+                "Hold Current Temperature",
+                "Ctrl + Num 9",
+                23);
 
             ClientSize = new Size(
                 ClientSize.Width,
                 Math.Min(
-                    980,
-                    Screen.FromControl(this).WorkingArea.Height - 60));
+                    956,
+                    Screen.FromControl(this).WorkingArea.Height - 50));
         }
         finally
         {
             features.ResumeLayout(true);
-            body.ResumeLayout(true);
         }
     }
+
     private Button AddBoatFeature(
         int row,
         string name,
@@ -242,50 +220,27 @@ public partial class TrainerForm : Form
     {
         var label = new Label
         {
-            Name = $"hotkey{id}",
-            Text = hotkey.ToUpperInvariant(),
-
-            AutoSize = false,
-
-            Dock = hotkey16.Dock,
+            Text = hotkey,
+            Dock = DockStyle.Fill,
             TextAlign = hotkey16.TextAlign,
-
             ForeColor = hotkey16.ForeColor,
             BackColor = hotkey16.BackColor,
-
             Font = hotkey16.Font,
-            Margin = hotkey16.Margin,
-            Padding = hotkey16.Padding
+            Margin = hotkey16.Margin
         };
-
-        bool isToggle = !IsActionFeature(id);
 
         var button = new TrainerFeatureButton
         {
             Name = name,
-
-            Text = caption +
-                (isToggle ? "   [OFF]" : ""),
-
-            AutoSize = false,
-
-            Dock = btnNoLightning.Dock,
-
+            Text = caption,
+            Dock = DockStyle.Fill,
             BackColor = btnNoLightning.BackColor,
-            ForeColor = btnNoLightning.ForeColor,
-
-            FlatStyle = btnNoLightning.FlatStyle,
-
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat,
             Font = btnNoLightning.Font,
             Margin = btnNoLightning.Margin,
-            Padding = btnNoLightning.Padding,
-
             TextAlign = btnNoLightning.TextAlign,
-            Cursor = btnNoLightning.Cursor,
-
-            TabIndex = id - 1,
-            TabStop = btnNoLightning.TabStop,
-
+            Cursor = Cursors.Hand,
             UseVisualStyleBackColor = false,
             Enabled = false
         };
@@ -297,7 +252,7 @@ public partial class TrainerForm : Form
             btnNoLightning.FlatAppearance.BorderSize;
 
         button.FlatAppearance.MouseDownBackColor =
-            btnNoLightning.FlatAppearance.MouseDownBackColor;
+    btnNoLightning.FlatAppearance.MouseDownBackColor;
 
         button.FlatAppearance.MouseOverBackColor =
             btnNoLightning.FlatAppearance.MouseOverBackColor;
@@ -306,7 +261,6 @@ public partial class TrainerForm : Form
 
         features.Controls.Add(label, 0, row);
         features.Controls.Add(button, 1, row);
-
         features.SetColumnSpan(button, 3);
 
         return button;
@@ -399,10 +353,12 @@ public partial class TrainerForm : Form
 
     private string LabelFor(int id, bool on)
     {
+        bool isToggle = id > 2 && id != 17;
+
         return buttonLabels[id] +
-            (IsActionFeature(id)
-                ? ""
-                : on ? "   [ON]" : "   [OFF]");
+            (isToggle
+                ? (on ? "   [ON]" : "   [OFF]")
+                : "");
     }
 
     private void OnUi(System.Action a)
@@ -499,8 +455,8 @@ public partial class TrainerForm : Form
                 buttons[i].Text = LabelFor(i, isEnabled);
 
                 buttons[i].ForeColor = isEnabled
-                    ? Color.FromArgb(132, 239, 164)
-                    : Color.FromArgb(242, 242, 242);
+                    ? Color.LimeGreen
+                    : Color.White;
 
                 buttons[i].BackColor =
                     buttonOffColors[i];
@@ -575,7 +531,7 @@ public partial class TrainerForm : Form
 
                 Display(
                     "Game not found, trainer is waiting.",
-                    new bool[FeatureCount + 1]);
+                    new bool[24]);
             }
         });
     }
@@ -631,6 +587,10 @@ public partial class TrainerForm : Form
         fallback.Start();
     }
 
+    private void ExecuteHotkey(int id)
+    {
+        Send(id == 24 ? -3 : id);
+    }
 
     protected override void WndProc(ref Message m)
     {
@@ -726,12 +686,7 @@ public partial class TrainerForm : Form
 
     private static bool NeedsCtrl(int id)
     {
-        return id >= 15 && id <= FeatureCount;
-    }
-
-    private void ExecuteHotkey(int id)
-    {
-        Send(id == ResetHotkeyId ? -3 : id);
+        return id >= 15 && id <= 23;
     }
 
     private static bool KeyDown(int id)

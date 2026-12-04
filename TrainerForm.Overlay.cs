@@ -64,7 +64,9 @@ public partial class TrainerForm
         "CTRL 4",
         "CTRL 5",
         "CTRL 6",
-        "CTRL 7"
+        "CTRL 7",
+        "CTRL 8",
+        "CTRL 9"
     };
 
     private static bool OverlayKeyPressed(Keys key)
@@ -190,24 +192,13 @@ public partial class TrainerForm
 
     private void SetOverlayEditing(bool enabled)
     {
-        bool overlayHadFocus = IsOverlayFocused();
-
         overlayEditing = enabled;
 
         playerOverlay?.SetInteractive(enabled);
         worldOverlay?.SetInteractive(enabled);
         vesselOverlay?.SetInteractive(enabled);
-
         minimap?.SetInteractive(enabled);
         atlas?.SetInteractive(enabled);
-
-        if (!enabled &&
-            overlayHadFocus &&
-            overlayGameWindow != IntPtr.Zero &&
-            IsWindow(overlayGameWindow))
-        {
-            SetForegroundWindow(overlayGameWindow);
-        }
 
         RefreshOverlayWindows();
 
@@ -219,6 +210,15 @@ public partial class TrainerForm
                 playerOverlay.Activate();
             else if (minimap?.Visible == true)
                 minimap.Activate();
+        }
+        else
+        {
+            if (overlayGameWindow != IntPtr.Zero &&
+                IsWindow(overlayGameWindow) &&
+                IsOverlayFocused())
+            {
+                SetForegroundWindow(overlayGameWindow);
+            }
         }
     }
 
@@ -290,17 +290,16 @@ public partial class TrainerForm
         if (overlayWanted && !atlasWanted)
         {
             playerOverlay ??= new GameOverlayForm(
-                 this,
-                 "PLAYER",
-                 "Survival & movement",
-                 1, 2, 3, 4, 5, 6,
-                 7, 8, 9, 10, 11, 12);
+                this,
+                "PLAYER",
+                "Survival & movement",
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
 
             worldOverlay ??= new GameOverlayForm(
                 this,
                 "WORLD",
                 "Environment & survival",
-                13, 14, 15, 16, 21);
+                13, 14, 15, 16, 21, 22, 23);
 
             vesselOverlay ??= new GameOverlayForm(
                 this,
@@ -439,13 +438,11 @@ public partial class TrainerForm
 
         protected override int DragHeaderHeight => 64;
 
-
-
         public GameOverlayForm(
-     TrainerForm trainer,
-     string title,
-     string subtitle,
-     params int[] featureIds)
+            TrainerForm trainer,
+            string title,
+            string subtitle,
+            params int[] featureIds)
         {
             this.trainer = trainer;
             this.title = title;
@@ -543,7 +540,6 @@ public partial class TrainerForm
             for (int index = 0; index < featureIds.Length; index++)
             {
                 int id = featureIds[index];
-
                 if (id >= trainer.buttons.Length)
                     continue;
 
@@ -685,7 +681,8 @@ public partial class TrainerForm
             }
         }
 
-        protected override void OnMouseDown(MouseEventArgs e)
+        protected override void OnMouseDown(
+            MouseEventArgs e)
         {
             base.OnMouseDown(e);
 
@@ -695,12 +692,10 @@ public partial class TrainerForm
                 return;
 
             int index = (e.Y - RowStart) / RowHeight;
-
             if (index < 0 || index >= featureIds.Length)
                 return;
 
             int id = featureIds[index];
-
             if (id >= trainer.buttons.Length)
                 return;
 
@@ -708,7 +703,8 @@ public partial class TrainerForm
                 trainer.Send(id);
         }
 
-        protected override void OnMouseWheel(MouseEventArgs e)
+        protected override void OnMouseWheel(
+            MouseEventArgs e)
         {
             base.OnMouseWheel(e);
 
@@ -716,13 +712,13 @@ public partial class TrainerForm
                 return;
 
             int index = (e.Y - RowStart) / RowHeight;
-
             if (index < 0 || index >= featureIds.Length)
                 return;
 
             int id = featureIds[index];
 
-            TrackBar? slider = trainer.GetOverlaySlider(id);
+            TrackBar? slider =
+                trainer.GetOverlaySlider(id);
 
             if (slider == null)
                 return;
@@ -730,7 +726,8 @@ public partial class TrainerForm
             int step = Math.Max(1, slider.SmallChange);
 
             slider.Value = Math.Clamp(
-                slider.Value + (Math.Sign(e.Delta) * step),
+                slider.Value +
+                (Math.Sign(e.Delta) * step),
                 slider.Minimum,
                 slider.Maximum);
 

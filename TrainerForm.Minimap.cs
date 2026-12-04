@@ -17,8 +17,6 @@ public partial class TrainerForm
     private bool minimapZoomKeyDown;
     private bool atlasKeyDown;
 
-    private long nextAutomaticMapBind;
-
     private readonly int[] mapRanges =
     {
         500,
@@ -30,25 +28,22 @@ public partial class TrainerForm
     };
 
     private int mapRangeIndex = 3;
+    private long nextAutomaticMapBind;
 
     private void PollMinimapHotkeys()
     {
-
-        // Automatically bind the minimap when the game
-        // becomes the foreground application.
-
-        if (!closing &&
-            game != null &&
-            minimapWanted &&
+        // If the minimap is wanted, start the overlay refresh when
+        // the game becomes the foreground application. Do not require
+        // the player to press Alt+M for the very first bind.
+        if (!closing && game != null && minimapWanted &&
             (overlayTimer?.Enabled != true ||
+             overlayGameWindow == IntPtr.Zero ||
              !IsWindow(overlayGameWindow)))
         {
             long now = Environment.TickCount64;
-
             if (now >= nextAutomaticMapBind)
             {
                 nextAutomaticMapBind = now + 500;
-
                 if (TryBindOverlayGame())
                     RefreshOverlayWindows();
             }

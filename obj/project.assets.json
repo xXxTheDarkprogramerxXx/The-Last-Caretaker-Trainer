@@ -249,11 +249,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.csproj",
+      "projectUniqueName": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.csproj",
       "projectName": "VoyageTrainer",
-      "projectPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.csproj",
+      "projectPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.csproj",
       "packagesPath": "C:\\Users\\eonvw\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\obj\\",
+      "outputPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",

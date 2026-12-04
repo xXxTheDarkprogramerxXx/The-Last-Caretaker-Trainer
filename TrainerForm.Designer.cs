@@ -199,7 +199,7 @@ partial class TrainerForm
         subtitleLabel.Name = "subtitleLabel";
         subtitleLabel.Size = new Size(762, 26);
         subtitleLabel.TabIndex = 1;
-        subtitleLabel.Text = "v6  •  Plus 16 Trainer";
+        subtitleLabel.Text = "UPDATE 7  •  23 Trainer Features";
         subtitleLabel.TextAlign = ContentAlignment.MiddleLeft;
 
         //
@@ -1272,7 +1272,7 @@ partial class TrainerForm
         footerCredit.Name = "footerCredit";
         footerCredit.Size = new Size(134, 50);
         footerCredit.TabIndex = 2;
-        footerCredit.Text = "xDPx  |  v6";
+        footerCredit.Text = "xDPx  |  Update 7";
         footerCredit.TextAlign = ContentAlignment.MiddleCenter;
         footerCredit.Visible = false;
 
@@ -1395,7 +1395,7 @@ partial class TrainerForm
 
         Name = "TrainerForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "The Last Caretaker | Offline Trainer v6";
+        Text = "The Last Caretaker | Update 7";
 
         FormClosing += OnClosing;
         Shown += TrainerForm_Shown;

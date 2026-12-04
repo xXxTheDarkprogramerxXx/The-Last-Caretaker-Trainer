@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VoyageTrainer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7d533cce5c6aafec2753f01de3046fb212e3a71")]
 [assembly: System.Reflection.AssemblyProductAttribute("VoyageTrainer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VoyageTrainer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

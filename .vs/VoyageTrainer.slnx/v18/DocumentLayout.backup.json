@@ -1,33 +1,33 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\",
+  "WorkspaceRootPath": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\voyagetrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\voyagetrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:voyagetrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\trainerform.overlay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.overlay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\trainerform.minimap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\trainerform.minimap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.minimap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\floatingoverlayform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\trainerform.overlay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.overlay.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\floatingoverlayform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:floatingoverlayform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:trainerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (6)\\voyagetrainer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "AbsoluteMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|c:\\users\\eonvw\\downloads\\voyagetrainer (steam)\\voyagetrainer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
       "RelativeMoniker": "D:0:0:{F54BB5FC-1A12-433B-9567-4CBE5B9EF1F4}|VoyageTrainer.csproj|solutionrelative:voyagetrainer.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
@@ -55,58 +55,48 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "VoyageTrainer.cs",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.cs",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.cs",
               "RelativeDocumentMoniker": "VoyageTrainer.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.cs",
               "RelativeToolTip": "VoyageTrainer.cs",
-              "ViewState": "AgIAACoEAAAAAAAAAAAIwEsEAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAALcKAAAAAAAAAAAUwM0KAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-23T13:42:42.741Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "TrainerForm.cs",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.cs",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.cs",
               "RelativeDocumentMoniker": "TrainerForm.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.cs",
               "RelativeToolTip": "TrainerForm.cs",
-              "ViewState": "AgIAABcCAAAAAAAAAADwvzUCAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAAAEDAAAAAAAAAAAQwBcDAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-22T09:41:09.624Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "TrainerForm.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.cs",
-              "RelativeDocumentMoniker": "TrainerForm.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.cs [Design]",
-              "RelativeToolTip": "TrainerForm.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:41:03.945Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "TrainerForm.Minimap.cs",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.Minimap.cs",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.Minimap.cs",
               "RelativeDocumentMoniker": "TrainerForm.Minimap.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.Minimap.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.Minimap.cs",
               "RelativeToolTip": "TrainerForm.Minimap.cs",
-              "ViewState": "AgIAAB8AAAAAAAAAAAA5wCcAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAFQEAAAAAAAAAAAAwF4EAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T06:20:35.608Z"
+              "WhenOpened": "2026-11-21T06:20:35.608Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
               "Title": "VoyageTrainer.csproj",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.csproj",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.csproj",
               "RelativeDocumentMoniker": "VoyageTrainer.csproj",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\VoyageTrainer.csproj",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\VoyageTrainer.csproj",
               "RelativeToolTip": "VoyageTrainer.csproj",
               "ViewState": "AgIAABAAAAAAAAAAAAAUwDQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
@@ -116,9 +106,9 @@
               "$type": "Document",
               "DocumentIndex": 4,
               "Title": "FloatingOverlayForm.cs",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\FloatingOverlayForm.cs",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\FloatingOverlayForm.cs",
               "RelativeDocumentMoniker": "FloatingOverlayForm.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\FloatingOverlayForm.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\FloatingOverlayForm.cs",
               "RelativeToolTip": "FloatingOverlayForm.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -126,16 +116,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "TrainerForm.Overlay.cs",
-              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.Overlay.cs",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.Overlay.cs",
               "RelativeDocumentMoniker": "TrainerForm.Overlay.cs",
-              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.Overlay.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.Overlay.cs",
               "RelativeToolTip": "TrainerForm.Overlay.cs",
-              "ViewState": "AgIAAI4CAAAAAAAAAAAAAI4CAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAE8DAAAAAAAAAAAkwFYDAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T09:45:22.789Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-22T09:45:22.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TrainerForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (Steam)\\TrainerForm.cs",
+              "RelativeDocumentMoniker": "TrainerForm.cs",
+              "ToolTip": "C:\\Users\\eonvw\\Downloads\\VoyageTrainer (6)\\TrainerForm.cs [Design]",
+              "RelativeToolTip": "..\\VoyageTrainer (6)\\TrainerForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T09:41:03.945Z"
             },
             {
               "$type": "Document",

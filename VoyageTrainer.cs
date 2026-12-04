@@ -23,28 +23,31 @@ internal sealed class Game : IDisposable
     private readonly IntPtr handle;
     private readonly long image;
 
-    private const uint Build = 0x862A560D;
-    private const uint ImageSize = 0x0C46F000;
+    private const uint Build = 0x6EA3F16C;
+    private const uint ImageSize = 0x0CDAB000;
 
     private const float CarryCapacityKg = 999_000f;
 
-    private const long DataRva = 0x0B293000;
-    private const long DataSize = 0x70CA1C;
+    private const long DataRva = 0x0BB22000;
+    private const long DataSize = 0x732954;
 
-    private const long WorldClass = 0x0B6C98C0;
-    private const long InstanceClass = 0x0B69B990;
-    private const long LocalPlayerClass = 0x0B6A4F40;
-    private const long CharacterClass = 0x0B82A530;
-    private const long BaseCharacterClass = 0x0B82AD88;
-    private const long MovementClass = 0x0B82E568;
-    private const long SurvivalClass = 0x0B8393F0;
-    private const long WeightClass = 0x0B831070;
-    private const long ModuleClass = 0x0B833528;
-    private const long WeatherClass = 0x0B83C498;
+    private const long WorldClass = 0x0BF6F740;
+    private const long InstanceClass = 0x0BF417D0;
+    private const long LocalPlayerClass = 0x0BF4AD80;
+    private const long CharacterClass = 0x0C0E73B8;
+    private const long BaseCharacterClass = 0x0C0E4250;
+    private const long MovementClass = 0x0C0E7598;
+    private const long SurvivalClass = 0x0C0FABC8;
+    private const long WeightClass = 0x0C0ECD68;
+    private const long ModuleClass = 0x0C0EF6A8;
+    private const long WeatherClass = 0x0C0FC7B0;
 
     // Boat classes and resources.
-    private const long BoatClass = 0x0B82A938;
-    private const long BoatModuleSubsystemClass = 0x0B8345D8;
+    private const long BoatClass = 0x0C0E3938;
+    private const long BoatModuleSubsystemClass = 0x0C0F2698;
+
+    private const long VehiclePawnClass = 0x0C0F9DE8;
+    private const long AmphibiousPawnClass = 0x0C0FA2F8; // Update 7 Surface Runner
 
     private const int BoatThrottleOffset = 0x6B4;
     private const int BoatEnginePowerOffset = 0x6C4;
@@ -54,16 +57,10 @@ internal sealed class Game : IDisposable
     private const byte DieselResource = 16;
 
     private const int WaveStride = 0x40;
-    private const long MinimapLocatorClass = 0x0B8339A8;
-    private const long MinimapPropertyClass = 0x0B833D98;
-    private const long MinimapComponentClass = 0x0B834230;
-    private const long MinimapBoatClass = 0x0B82A938;
-
-
-    private const long PawnClass = 0x0B6AE848;
-    private const long VehiclePawnClass = 0x0B83C240;
-
-    private const int VehicleDriverOffset = 0x430;
+    private const long MinimapLocatorClass = 0x0C0EFD08;
+    private const long MinimapPropertyClass = 0x0C0F01E8;
+    private const long MinimapComponentClass = 0x0C0F0908;
+    private const long MinimapBoatClass = 0x0C0E3938;
 
     public sealed record MapMarker(
         string Name,
@@ -144,10 +141,9 @@ internal sealed class Game : IDisposable
             // This also supports taking control of the boat.
             long pawn = Ptr(controller + 0x2E8);
 
-            // Track any valid possessed actor derived from APawn.
-            if (!Pointer(pawn) ||
-                !IsA(pawn, PawnClass) ||
-                BoatObjectEntry(pawn) == 0)
+            if (!IsA(pawn, CharacterClass) &&
+                !IsA(pawn, BaseCharacterClass) &&
+                !IsA(pawn, VehiclePawnClass))
             {
                 minimapSnapshot = null;
                 return;
@@ -325,12 +321,12 @@ internal sealed class Game : IDisposable
         if (index < 0 || serial == 0)
             return 0;
 
-        int count = I32(image + 0x0B647748);
+        int count = I32(image + 0x0BEED548);
 
         if (index >= count)
             return 0;
 
-        long chunks = Ptr(image + 0x0B647740);
+        long chunks = Ptr(image + 0x0BEED540);
 
         if (!Pointer(chunks))
             return 0;
@@ -495,9 +491,9 @@ internal sealed class Game : IDisposable
     {
         [5] = new("Carry capacity 999 tonnes", new[]
         {
-            new Field(5, 0x9E4, 0, CarryCapacityKg),
-            new Field(2, 0x4A8, 0, CarryCapacityKg),
-            new Field(2, 0x4F0, 0, CarryCapacityKg)
+            new Field(5, 0xA1C, 0, CarryCapacityKg),
+            new Field(2, 0x548, 0, CarryCapacityKg),
+            new Field(2, 0x590, 0, CarryCapacityKg)
         }),
 
         [6] = new("Walking speed", new[]
@@ -529,263 +525,122 @@ internal sealed class Game : IDisposable
         [11] = new("Camera FOV", new[]
         {
             new Field(4, 0x2C0, 0, 100)
-        }),
-
-        [13] = new("Clear Skies", new[]
-        {
-            new Field(6, 0xDC, 0, 0),
-            new Field(6, 0xE4, 0, 0),
-            new Field(6, 0xE8, 0, 0),
-            new Field(6, 0x24C, 0, 0),
-            new Field(6, 0x254, 0, 0),
-            new Field(6, 0x258, 0, 0)
-        }),
-
-        [14] = new("Always Daytime", new[]
-        {
-            new Field(6, 0x220, 0, 0)
-        }),
-
-        [15] = new("Calm Ocean", new[]
-        {
-            new Field(6, 0x290, 0, 0),
-            new Field(6, 0x294, 0, 0),
-            new Field(6, 0x2D0, 0, 0),
-            new Field(6, 0x2D4, 0, 0)
-        }),
-
-        [16] = new("Disable Lightning", new[]
-        {
-            new Field(6, 0xE0, 0, 0),
-            new Field(6, 0x250, 0, 0)
         })
+
     };
 
+    // Verified original instruction bytes for Update 7 only.
+    // Every patch uses WriteCode's expected-byte validation.
     private static readonly CodePatch[] FreeCraftPatches =
     {
-        new(
-            "Material deduction",
-            0x55D727A,
-            new byte[] { 0xE8, 0x31, 0x0B, 0x0E, 0x00 },
+        new("Material deduction", 0x05F523DA,
+            new byte[] { 0xE8, 0xF1, 0x4A, 0x1D, 0x00 },
             new byte[] { 0x44, 0x89, 0xF0, 0x90, 0x90 }),
 
-        new(
-            "Craft material availability",
-            0x55D6FC8,
+        new("Craft material availability", 0x05F52128,
             new byte[] { 0x7C, 0x25 },
             new byte[] { 0x90, 0x90 }),
 
-        new(
-            "Grouped recipe availability",
-            0x55D5F7E,
+        new("Grouped recipe availability", 0x05F4FE8E,
             new byte[] { 0x7C, 0x5C },
             new byte[] { 0x90, 0x90 }),
 
-        new(
-            "Recipe availability",
-            0x55D5910,
+        new("Recipe availability", 0x05F4F820,
             new byte[] { 0x7C, 0x1E },
             new byte[] { 0x90, 0x90 }),
 
-        new(
-            "Fabricator recipe availability",
-            0x550154A,
+        new("Fabricator recipe availability", 0x05E1C27A,
             new byte[] { 0x7D, 0x1F },
             new byte[] { 0xEB, 0x1F }),
 
-        new(
-            "Fabricator queue availability",
-            0x550195E,
+        new("Fabricator queue availability", 0x05E1C71E,
             new byte[] { 0x7C, 0x26 },
             new byte[] { 0x90, 0x90 }),
 
-        new(
-            "Fabricator material deduction",
-            0x5522413,
-            new byte[] { 0xE8, 0x88, 0xD3, 0xFF, 0xFF },
+        new("Fabricator material deduction", 0x05E3CE13,
+            new byte[] { 0xE8, 0xC8, 0xBE, 0xFF, 0xFF },
             new byte[] { 0x90, 0x90, 0x90, 0x90, 0x90 }),
-        new(
-            "Instant fabrication duration",
-            0x552244D,
-            new byte[]
-            {
-                0xF3, 0x0F, 0x59, 0x81,
-                0x68, 0x01, 0x00, 0x00
-            },
-            new byte[]
-            {
-                0xF3, 0x0F, 0x10, 0x05,
-                0x6B, 0xBE, 0x66, 0x03
-            }),
 
-        new(
-            "Instant fabrication countdown A",
-            0x5514F18,
-            new byte[] { 0xF3, 0x41, 0x0F, 0x5C, 0xC7 },
-            new byte[] { 0x0F, 0x57, 0xC0, 0x90, 0x90 }),
-
-        new(
-            "Instant fabrication countdown B",
-            0x5514F74,
-            new byte[] { 0xF3, 0x41, 0x0F, 0x5C, 0xD7 },
-            new byte[] { 0x0F, 0x57, 0xD2, 0x90, 0x90 })
+        // Replaces the new recipe duration multiplication with
+        // a 0.01f constant stored in the new executable's .rdata.
+        // New fabricator recipe-time field: +0x178 (previously +0x168).
+        new("Instant fabrication duration", 0x05E3CE4D,
+            new byte[] { 0xF3, 0x0F, 0x59, 0x81, 0x78, 0x01, 0x00, 0x00 },
+            new byte[] { 0xF3, 0x0F, 0x10, 0x05, 0x6B, 0x7F, 0x3C, 0x03 })
     };
-
-
-    private static CodePatch WeatherPatch(
-    string name,
-    long rva,
-    string original,
-    string replacement)
-    {
-        return new CodePatch(
-            name,
-            rva,
-            Convert.FromHexString(original),
-            Convert.FromHexString(replacement));
-    }
-
-    private static readonly Dictionary<int, CodePatch[]> WeatherPatches = new()
-    {
-        // Clear Skies
-        [13] = new[]
-        {
-        WeatherPatch(
-            "Default cloud coverage",
-            0x56F0305,
-            "48C7461C0000803E",
-            "48C7461C00000000"),
-
-        WeatherPatch(
-            "Precipitation calculation",
-            0x56F0FE9,
-            "F30F5EC1",
-            "0F57C090"),
-
-        WeatherPatch(
-            "Cloud coverage calculation",
-            0x56F1013,
-            "F30F5EC1",
-            "0F57C090"),
-
-        WeatherPatch(
-            "Fog density calculation",
-            0x56F1041,
-            "F30F5EC1",
-            "0F57C090"),
-
-        WeatherPatch(
-            "World state precipitation",
-            0x53322A7,
-            "8B4334",
-            "31C090"),
-
-        WeatherPatch(
-            "World state cloud coverage",
-            0x53322B3,
-            "8B433C",
-            "31C090"),
-
-        WeatherPatch(
-            "World state fog density",
-            0x53322B9,
-            "8B4340",
-            "31C090")
-    },
-
-        // Always Daytime
-        [14] = new[]
-        {
-        WeatherPatch(
-            "Reported time of day",
-            0x5332267,
-
-            "488BD8488D5424208B4808894F084C8D4358" +
-            "8B480C894F0C8B4810894F108B4814894F14" +
-            "8B4818894F188B4828894F288B482C894F2C" +
-            "488D4F588B4030894730",
-
-            "4893488D542420C74708000068414C8D4358" +
-            "8B4B0C894F0C8B4B10894F108B4B14894F14" +
-            "8B4B18894F188B4B28894F288B4B2C894F2C" +
-            "488D4F588B4330894730")
-    },
-
-        // Calm Ocean
-        [15] = new[]
-        {
-        WeatherPatch(
-            "Minimum wave amplitude",
-            0x56F0E45,
-            "F30F1093B0000000",
-            "F30F101573D44903"),
-
-        WeatherPatch(
-            "Maximum wave amplitude",
-            0x56F0E52,
-            "F30F109BB4000000",
-            "F30F101DAAA24C03"),
-
-        WeatherPatch(
-            "Minimum amplitude multiplier",
-            0x56F0EB1,
-            "F30F5916",
-            "90909090"),
-
-        WeatherPatch(
-            "Maximum amplitude multiplier",
-            0x56F0EBA,
-            "F30F591E",
-            "90909090"),
-
-        WeatherPatch(
-            "Small wave steepness",
-            0x56F0EC3,
-            "F30F594604",
-            "0F57C09090"),
-
-        WeatherPatch(
-            "Large wave steepness",
-            0x56F0ECD,
-            "F30F594E04",
-            "0F57C99090")
-    },
-
-        // Disable Lightning
-        [16] = new[]
-        {
-        WeatherPatch(
-            "Default thunder intensity",
-            0x56F02FA,
-            "C746180000803F",
-            "C7461800000000"),
-
-        WeatherPatch(
-            "Thunder intensity calculation",
-            0x56F1069,
-            "F30F5EC1",
-            "0F57C090"),
-
-        WeatherPatch(
-            "World state thunder",
-            0x53322AD,
-            "8B4338",
-            "31C090")
-    }
-    };
-
-    private readonly Dictionary<int, List<CodePatch>>
-        appliedWeather = new();
-
 
     private static readonly CodePatch HumanSeedDecayPatch = new(
-        "Human seed decay",
-        0x54266C1,
+        "Human seed decay countdown", 0x05C24311,
         new byte[] { 0xF3, 0x0F, 0x5C, 0xCE },
         new byte[] { 0x90, 0x90, 0x90, 0x90 });
 
-        private bool humanSeedFrozen;
+    private static CodePatch WeatherPatch(
+        string name, long rva, string original, string enabled)
+        => new(name, rva,
+            Convert.FromHexString(original),
+            Convert.FromHexString(enabled));
 
+    // Important: cold-weather and time-state gameplay effects are not
+    // runtime-tested. These are statically checked native instructions.
+    private static readonly Dictionary<int, CodePatch[]> WeatherPatches = new()
+    {
+        [13] = new[]
+        {
+            WeatherPatch("Cloud default", 0x06187DF5,
+                "48C7461C0000803E", "48C7461C00000000"),
+            WeatherPatch("Precipitation", 0x06188AD9,
+                "F30F5EC1", "0F57C090"),
+            WeatherPatch("Cloud calculation", 0x06188B03,
+                "F30F5EC1", "0F57C090"),
+            WeatherPatch("Fog calculation", 0x06188B31,
+                "F30F5EC1", "0F57C090"),
+            WeatherPatch("Reported rain", 0x05A69EE7,
+                "8B4334", "31C090"),
+            WeatherPatch("Reported cloud", 0x05A69EF3,
+                "8B433C", "31C090"),
+            WeatherPatch("Reported fog", 0x05A69EF9,
+                "8B4340", "31C090")
+        },
+        [14] = new[]
+        {
+            WeatherPatch("Reported daytime", 0x05A69EA7,
+                "488BD8488D5424208B4808894F084C8D4358" +
+                "8B480C894F0C8B4810894F108B4814894F14" +
+                "8B4818894F188B4828894F288B482C894F2C" +
+                "488D4F588B4030894730",
+                "4893488D542420C74708000068414C8D4358" +
+                "8B4B0C894F0C8B4B10894F108B4B14894F14" +
+                "8B4B18894F188B4B28894F288B4B2C894F2C" +
+                "488D4F588B4330894730")
+        },
+        [15] = new[]
+        {
+            WeatherPatch("Minimum wave amplitude", 0x06188935,
+                "F30F1093B8000000", "F30F101583C40703"),
+            WeatherPatch("Maximum wave amplitude", 0x06188942,
+                "F30F109BBC000000", "F30F101D8A940A03"),
+            WeatherPatch("Minimum amplitude multiplier", 0x061889A1,
+                "F30F5916", "90909090"),
+            WeatherPatch("Maximum amplitude multiplier", 0x061889AA,
+                "F30F591E", "90909090"),
+            WeatherPatch("Small wave steepness", 0x061889B3,
+                "F30F594604", "0F57C09090"),
+            WeatherPatch("Large wave steepness", 0x061889BD,
+                "F30F594E04", "0F57C99090")
+        },
+        [16] = new[]
+        {
+            WeatherPatch("Thunder default", 0x06187DEA,
+                "C746180000803F", "C7461800000000"),
+            WeatherPatch("Thunder calculation", 0x06188B59,
+                "F30F5EC1", "0F57C090"),
+            WeatherPatch("Reported thunder", 0x05A69EED,
+                "8B4338", "31C090")
+        }
+    };
+
+    private readonly Dictionary<int, List<CodePatch>> appliedWeather = new();
+    private bool humanSeedFrozen;
 
     private readonly Dictionary<int, List<Saved>> active = new();
 
@@ -844,6 +699,16 @@ internal sealed class Game : IDisposable
     private int lastBoatSerial;
 
     private long throttleBoat;
+
+    //Temp Controls
+    private bool preventHypothermia;
+    private bool holdTemperature;
+
+    private float heldTemperature;
+    private long heldTemperaturePawn;
+
+    private string? coldError;
+
 
     public Game()
     {
@@ -1003,6 +868,8 @@ internal sealed class Game : IDisposable
                     unlimitedBoatFuel ||
                     unlimitedBoatElectricity ||
                     maximumBoatThrottle ||
+                    preventHypothermia ||
+                    holdTemperature ||
                     active.Count != 0;
 
                 int interval = activeFeatures ? 5 : 250;
@@ -1075,7 +942,8 @@ internal sealed class Game : IDisposable
                         {
                         }
                     }
-                    bool[] enabled = new bool[22];
+
+                    bool[] enabled = new bool[24];
 
                     enabled[3] = unlimitedHealth;
                     enabled[4] = unlimitedBattery;
@@ -1092,12 +960,13 @@ internal sealed class Game : IDisposable
                     enabled[20] = maximumBoatThrottle;
                     enabled[21] = humanSeedFrozen;
 
-                    // Weather feature statuses
+                    //Cold 
+                    enabled[22] = preventHypothermia;
+                    enabled[23] = holdTemperature;
+
                     foreach (var (id, patches) in appliedWeather)
-                    {
-                        enabled[id] =
-                            patches.Count == WeatherPatches[id].Length;
-                    }
+                        enabled[id] = patches.Count == WeatherPatches[id].Length;
+
                     if (paused)
                         info += " | Writes paused";
 
@@ -1138,18 +1007,76 @@ internal sealed class Game : IDisposable
     {
         try
         {
-            if (id >= 13 && id <= 16)
+            if (id == 22)
             {
-                ToggleWeather(id);
+                if (preventHypothermia)
+                {
+                    preventHypothermia = false;
+                    Console.WriteLine("Prevent hypothermia: OFF");
+                }
+                else
+                {
+                    var _c = Live()
+                        ?? throw new InvalidOperationException(
+                            "No verified local player.");
+
+                    SuppressHypothermia(_c);
+
+                    preventHypothermia = true;
+                    coldError = null;
+
+                    Console.WriteLine("Prevent hypothermia: ON");
+                }
+
                 return;
             }
+
+            if (id == 23)
+            {
+                if (holdTemperature)
+                {
+                    holdTemperature = false;
+                    heldTemperaturePawn = 0;
+
+                    Console.WriteLine("Hold temperature: OFF");
+                }
+                else
+                {
+                    var _c = Live()
+                        ?? throw new InvalidOperationException(
+                            "No verified local player.");
+
+                    var attribute = Attribute(_c, 1);
+
+                    heldTemperature = attribute.Value;
+                    heldTemperaturePawn = _c.Pawn;
+
+                    holdTemperature = true;
+                    coldError = null;
+
+                    Console.WriteLine(
+                        $"Hold temperature: ON ({heldTemperature:0.##})");
+                }
+
+                return;
+            }
+
+
+            if (id >= 13 && id <= 16)
+            {
+                if (!appliedWeather.ContainsKey(id) && Live() == null)
+                    throw new InvalidOperationException(
+                        "Load a single-player save first.");
+
+                ToggleWeatherFeature(id);
+                return;
+            }
+
             if (id == 21)
             {
                 if (!humanSeedFrozen && Live() == null)
-                {
                     throw new InvalidOperationException(
                         "Load a single-player save first.");
-                }
 
                 ToggleHumanSeedDecay();
                 return;
@@ -1245,38 +1172,7 @@ internal sealed class Game : IDisposable
             if (!Toggles.TryGetValue(id, out var toggle))
                 return;
 
-            if (id >= 13 && id <= 16)
-            {
-                ResolveWeather(c);
-
-                c = Live()
-                    ?? throw new InvalidOperationException(
-                        "Player changed during weather resolution.");
-
-                ValidWeather(c);
-            }
-
             var fields = new List<Field>(toggle.Fields);
-
-            if (id == 15)
-            {
-                var waves = WaveArray(c);
-
-                for (int i = 0; i < waves.Count; i++)
-                {
-                    fields.Add(new Field(
-                        7,
-                        i * WaveStride + 0x20,
-                        0,
-                        0));
-
-                    fields.Add(new Field(
-                        7,
-                        i * WaveStride + 0x24,
-                        0,
-                        0));
-                }
-            }
 
             var saved = new List<Saved>();
 
@@ -1399,6 +1295,45 @@ internal sealed class Game : IDisposable
             batteryError = ex.Message;
         }
 
+
+        if (preventHypothermia || holdTemperature)
+        {
+            try
+            {
+                if (preventHypothermia)
+                    SuppressHypothermia(c);
+
+                if (holdTemperature)
+                {
+                    if (c.Pawn != heldTemperaturePawn)
+                    {
+                        holdTemperature = false;
+                        heldTemperaturePawn = 0;
+
+                        Console.WriteLine(
+                            "Hold temperature stopped: player changed.");
+                    }
+                    else
+                    {
+                        MaintainTemperature(c);
+                    }
+                }
+
+                coldError = null;
+            }
+            catch (Exception ex)
+            {
+                if (coldError != ex.Message)
+                {
+                    Console.WriteLine(
+                        $"Cold protection retrying: {ex.Message}");
+                }
+
+                coldError = ex.Message;
+            }
+        }
+
+
         foreach (var (id, saved) in active.ToArray())
         {
             try
@@ -1442,9 +1377,6 @@ internal sealed class Game : IDisposable
 
     private long GetCharacterOrDriver(long controller)
     {
-        if (!Pointer(controller))
-            return 0;
-
         long controlled = Ptr(controller + 0x2E8);
 
         if (!Pointer(controlled))
@@ -1454,36 +1386,20 @@ internal sealed class Game : IDisposable
         if (IsCharacter(controlled))
             return controlled;
 
-        // Support all vehicles inheriting from the
-        // shared vehicle base class.
-        bool isVehicle =
-            IsA(controlled, VehiclePawnClass) ||
-            IsA(controlled, BoatClass);
-
-        if (!isVehicle)
-            return 0;
-
-        // Verify that the vehicle is still a live object.
-        if (BoatObjectEntry(controlled) == 0)
-            return 0;
-
-        long driver = Ptr(
-            controlled + VehicleDriverOffset);
-
-        if (!IsCharacter(driver) ||
-            BoatObjectEntry(driver) == 0)
+        // Read the driver from the shared AVoyageVehiclePawn base.
+        // Covers boats, gyrocopters, forklifts, jetskis and the
+        // Update 7 amphibious Surface Runner when it uses this base.
+        if (IsA(controlled, VehiclePawnClass) ||
+            IsA(controlled, BoatClass))
         {
-            return 0;
+            long driver = Ptr(controlled + 0x438);
+
+            if (IsCharacter(driver) &&
+                Ptr(controller + 0x2E8) == controlled)
+                return driver;
         }
 
-        // Ensure possession did not change during resolution.
-        if (Ptr(controller + 0x2E8) != controlled ||
-            Ptr(controlled + VehicleDriverOffset) != driver)
-        {
-            return 0;
-        }
-
-        return driver;
+        return 0;
     }
 
     private Context? Live()
@@ -1574,7 +1490,7 @@ internal sealed class Game : IDisposable
 
             reason = "Survival component";
 
-            long survival = Ptr(pawn + 0x698);
+            long survival = Ptr(pawn + 0x6A8);
 
             if (!IsA(survival, SurvivalClass))
                 return null;
@@ -1584,8 +1500,8 @@ internal sealed class Game : IDisposable
                 MovementClass);
 
             long weight = OptionalComponent(
-                pawn + 0x6B8,
-                WeightClass);
+             pawn + 0x6C8,
+             WeightClass);
 
             long level = OptionalPointer(w + 0x30);
 
@@ -1800,12 +1716,12 @@ internal sealed class Game : IDisposable
 
         int index = I32(obj + 0x0C);
 
-        int count = I32(image + 0x0B647748);
+        int count = I32(image + 0x0BEED548);
 
         if (index < 0 || index >= count)
             return 0;
 
-        long chunks = Ptr(image + 0x0B647740);
+        long chunks = Ptr(image + 0x0BEED540);
 
         if (!Pointer(chunks))
             return 0;
@@ -2118,8 +2034,8 @@ internal sealed class Game : IDisposable
         long vtable = Ptr(module);
 
         // Confirm the module uses the original resource layout.
-        if (Ptr(vtable + 0x548) != image + 0x554D6F0 ||
-            Ptr(vtable + 0x588) != image + 0x554A640)
+        if (Ptr(vtable + 0x548) != image + 0x05E5F360 ||
+            Ptr(vtable + 0x588) != image + 0x05E5CD50)
         {
             return null;
         }
@@ -2711,121 +2627,6 @@ internal sealed class Game : IDisposable
     // WEATHER
     // =========================================================
 
-    private void ToggleWeather(int id)
-    {
-        if (!WeatherPatches.TryGetValue(id, out var patches))
-            return;
-
-        var enabled = new List<CodePatch>();
-        var pending = new List<CodePatch>();
-
-        foreach (var patch in patches)
-        {
-            long address = image + patch.Rva;
-
-            byte[] actual = Read(
-                address,
-                patch.Original.Length);
-
-            if (actual.SequenceEqual(patch.Enabled))
-            {
-                enabled.Add(patch);
-            }
-            else if (actual.SequenceEqual(patch.Original))
-            {
-                pending.Add(patch);
-            }
-            else
-            {
-                throw new InvalidOperationException(
-                    $"Unexpected bytes for {patch.Name}. " +
-                    $"Actual: {Convert.ToHexString(actual)}");
-            }
-        }
-
-        appliedWeather[id] = enabled;
-
-        if (enabled.Count == patches.Length)
-        {
-            RestoreWeather(id);
-
-            Console.WriteLine(
-                appliedWeather.ContainsKey(id)
-                    ? $"Weather feature {id}: Restoration incomplete"
-                    : $"Weather feature {id}: OFF");
-
-            return;
-        }
-
-        try
-        {
-            foreach (var patch in pending)
-            {
-                enabled.Add(patch);
-
-                WriteCode(
-                    image + patch.Rva,
-                    patch.Original,
-                    patch.Enabled);
-            }
-
-            Console.WriteLine($"Weather feature {id}: ON");
-        }
-        catch
-        {
-            RestoreWeather(id);
-            throw;
-        }
-    }
-
-    private void RestoreWeather(int id)
-    {
-        if (!appliedWeather.TryGetValue(id, out var patches))
-            return;
-
-        if (process.HasExited)
-        {
-            appliedWeather.Remove(id);
-            return;
-        }
-
-        foreach (var patch in patches.ToArray().Reverse())
-        {
-            try
-            {
-                long address = image + patch.Rva;
-
-                byte[] actual = Read(
-                    address,
-                    patch.Original.Length);
-
-                if (!actual.SequenceEqual(patch.Original))
-                {
-                    WriteCode(
-                        address,
-                        patch.Enabled,
-                        patch.Original);
-                }
-
-                patches.Remove(patch);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(
-                    $"Could not restore {patch.Name}: {ex.Message}");
-            }
-        }
-
-        if (patches.Count == 0)
-            appliedWeather.Remove(id);
-    }
-
-    private void RestoreAllWeather()
-    {
-        foreach (int id in appliedWeather.Keys.ToArray())
-            RestoreWeather(id);
-    }
-
     private long ValidWeather(Context c)
     {
         if (weatherWorld != c.World ||
@@ -2943,6 +2744,64 @@ internal sealed class Game : IDisposable
         return (data, count);
     }
 
+
+    // =========================================================
+    // COLD MODIFIERS
+    // =========================================================
+    private void SuppressHypothermia(Context c)
+    {
+        // EVoyageSurvivalAttributeType::Hypothermia
+        const byte attributeId = 7;
+
+        var attribute = Attribute(c, attributeId);
+
+        // Attribute() returns the value at entry + 0x08.
+        // The minimum is stored at entry + 0x10.
+        float minimum = Float(attribute.Address + 8);
+
+        if (!float.IsFinite(minimum) ||
+            minimum >= attribute.Max)
+        {
+            throw new InvalidOperationException(
+                "Invalid hypothermia attribute range.");
+        }
+
+        if (attribute.Value > minimum)
+        {
+            WriteFloat(
+                attribute.Address,
+                minimum,
+                verify: false);
+        }
+    }
+
+    private void MaintainTemperature(Context c)
+    {
+        // EVoyageSurvivalAttributeType::Temperature
+        const byte attributeId = 1;
+
+        var attribute = Attribute(c, attributeId);
+
+        float minimum = Float(attribute.Address + 8);
+
+        if (!float.IsFinite(minimum) ||
+            heldTemperature < minimum ||
+            heldTemperature > attribute.Max)
+        {
+            throw new InvalidOperationException(
+                "Saved temperature is outside the current range.");
+        }
+
+        if (Math.Abs(attribute.Value - heldTemperature) > 0.001f)
+        {
+            WriteFloat(
+                attribute.Address,
+                heldTemperature,
+                verify: false);
+        }
+    }
+
+
     // =========================================================
     // PLAYER MODIFIERS
     // =========================================================
@@ -2996,9 +2855,25 @@ internal sealed class Game : IDisposable
                    (value > 0 && value <= 20));
     }
 
+    private float CarryMultiplier(Context c)
+    {
+        float multiplier = Float(c.Pawn + 0x9C0);
+
+        if (!float.IsFinite(multiplier) ||
+            multiplier <= 0 ||
+            multiplier > 100)
+        {
+            throw new InvalidOperationException(
+                $"Invalid carry multiplier: {multiplier}");
+        }
+
+        return multiplier;
+    }
+
+
     private float BaseCarry(Context c)
     {
-        long settings = Ptr(c.Pawn + 0x800);
+        long settings = Ptr(c.Pawn + 0x810); ;
 
         if (settings == 0)
             return 0;
@@ -3030,7 +2905,7 @@ internal sealed class Game : IDisposable
                 "Inventory weight unavailable.");
         }
 
-        return Float(c.Weight + 0x4F0);
+        return Float(c.Weight + 0x590);
     }
 
     private void PrintCarryStatus(Context c)
@@ -3038,11 +2913,17 @@ internal sealed class Game : IDisposable
         try
         {
             float baseKg = BaseCarry(c);
-            float bonusKg = Float(c.Pawn + 0x9E4);
+            float bonusKg = Float(c.Pawn + 0xA1C);
+            float multiplier = CarryMultiplier(c);
+
+            float totalKg =
+                (baseKg + bonusKg) * multiplier;
 
             Console.WriteLine(
-                $"Carry: {baseKg + bonusKg:N2} kg " +
-                $"(base {baseKg:N2}, bonus {bonusKg:N2}); " +
+                $"Carry: {totalKg:N2} kg " +
+                $"(base {baseKg:N2}, " +
+                $"bonus {bonusKg:N2}, " +
+                $"multiplier {multiplier:N2}); " +
                 $"inventory effective {EffectiveCarry(c):N2} kg.");
         }
         catch (Exception ex)
@@ -3084,18 +2965,23 @@ internal sealed class Game : IDisposable
                 : s.Original * multiplier;
         }
 
+
         if (s.Field.Owner is 2 or 5)
         {
             // Validate the real character, not the possessed boat.
             if (GetCharacterOrDriver(c.Controller) != c.Pawn ||
-                Ptr(c.Pawn + 0x6B8) != c.Weight)
+                Ptr(c.Pawn + 0x6C8) != c.Weight)
             {
                 throw new InvalidOperationException(
                     "Carry component or owner changed.");
             }
 
             if (s.Field.Owner == 5)
-                target = CarryCapacityKg - BaseCarry(c);
+            {
+                target =
+                    (CarryCapacityKg / CarryMultiplier(c))
+                    - BaseCarry(c);
+            }
         }
 
         if (Float(s.Address) != target)
@@ -3161,11 +3047,18 @@ internal sealed class Game : IDisposable
 
         RestoreFreeCraft();
         RestoreHumanSeedDecay();
-
         RestoreAllWeather();
+
+
+        preventHypothermia = false;
+        holdTemperature = false;
+
+        heldTemperaturePawn = 0;
+        coldError = null;
 
         foreach (var s in active.Values)
             Restore(s);
+
 
         active.Clear();
     }
@@ -3173,6 +3066,156 @@ internal sealed class Game : IDisposable
     // =========================================================
     // FREE CRAFTING
     // =========================================================
+
+    private void ToggleHumanSeedDecay()
+    {
+        var p = HumanSeedDecayPatch;
+        long address = image + p.Rva;
+        byte[] actual = Read(address, p.Original.Length);
+
+        if (actual.SequenceEqual(p.Enabled))
+        {
+            humanSeedFrozen = true;
+            RestoreHumanSeedDecay();
+            return;
+        }
+
+        if (!actual.SequenceEqual(p.Original))
+            throw new InvalidOperationException(
+                $"Unexpected bytes for {p.Name} at 0x{address:X}: " +
+                Convert.ToHexString(actual));
+
+        WriteCode(address, p.Original, p.Enabled);
+        humanSeedFrozen = true;
+        Console.WriteLine("Human seed decay: FROZEN");
+    }
+
+    private void RestoreHumanSeedDecay()
+    {
+        if (!humanSeedFrozen)
+            return;
+
+        if (process.HasExited)
+        {
+            humanSeedFrozen = false;
+            return;
+        }
+
+        try
+        {
+            var p = HumanSeedDecayPatch;
+            long address = image + p.Rva;
+            byte[] actual = Read(address, p.Original.Length);
+
+            if (actual.SequenceEqual(p.Enabled))
+                WriteCode(address, p.Enabled, p.Original);
+            else if (!actual.SequenceEqual(p.Original))
+                throw new InvalidOperationException(
+                    $"Unexpected bytes at 0x{address:X}: " +
+                    Convert.ToHexString(actual));
+
+            humanSeedFrozen = false;
+            Console.WriteLine("Human seed decay: NORMAL");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(
+                $"Could not restore seed decay: {ex.Message}. " +
+                "Restart game before using trainer again.");
+        }
+    }
+
+    private void ToggleWeatherFeature(int id)
+    {
+        var patches = WeatherPatches[id];
+        var enabled = new List<CodePatch>();
+        var pending = new List<CodePatch>();
+
+        // Validate ALL locations before changing any of them.
+        foreach (var patch in patches)
+        {
+            long address = image + patch.Rva;
+            byte[] actual = Read(address, patch.Original.Length);
+
+            if (actual.SequenceEqual(patch.Enabled))
+                enabled.Add(patch);
+            else if (actual.SequenceEqual(patch.Original))
+                pending.Add(patch);
+            else
+                throw new InvalidOperationException(
+                    $"Unknown instructions for {patch.Name} at " +
+                    $"0x{address:X}: {Convert.ToHexString(actual)}");
+        }
+
+        appliedWeather[id] = enabled;
+
+        if (enabled.Count == patches.Length)
+        {
+            RestoreWeatherFeature(id);
+            return;
+        }
+
+        try
+        {
+            foreach (var patch in pending)
+            {
+                WriteCode(image + patch.Rva, patch.Original, patch.Enabled);
+                enabled.Add(patch);
+            }
+            Console.WriteLine($"Weather option {id}: ON");
+        }
+        catch
+        {
+            RestoreWeatherFeature(id);
+            throw;
+        }
+    }
+
+    private void RestoreWeatherFeature(int id)
+    {
+        if (!appliedWeather.TryGetValue(id, out var enabled))
+            return;
+
+        if (process.HasExited)
+        {
+            appliedWeather.Remove(id);
+            return;
+        }
+
+        foreach (var patch in enabled.ToArray().Reverse())
+        {
+            try
+            {
+                long address = image + patch.Rva;
+                byte[] actual = Read(address, patch.Original.Length);
+                if (actual.SequenceEqual(patch.Enabled))
+                    WriteCode(address, patch.Enabled, patch.Original);
+                else if (!actual.SequenceEqual(patch.Original))
+                    throw new InvalidOperationException(
+                        "Unknown bytes: " + Convert.ToHexString(actual));
+
+                enabled.Remove(patch);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(
+                    $"Failed restoring {patch.Name}: {ex.Message}. " +
+                    "Restart the game.");
+            }
+        }
+
+        if (enabled.Count == 0)
+        {
+            appliedWeather.Remove(id);
+            Console.WriteLine($"Weather option {id}: OFF");
+        }
+    }
+
+    private void RestoreAllWeather()
+    {
+        foreach (int id in appliedWeather.Keys.ToArray())
+            RestoreWeatherFeature(id);
+    }
 
     private void ToggleFreeCraft()
     {
@@ -3247,87 +3290,6 @@ internal sealed class Game : IDisposable
             throw;
         }
     }
-
-    private void ToggleHumanSeedDecay()
-    {
-        var patch = HumanSeedDecayPatch;
-        long address = image + patch.Rva;
-
-        byte[] actual = Read(address, patch.Original.Length);
-
-        if (actual.SequenceEqual(patch.Enabled))
-        {
-            humanSeedFrozen = true;
-            RestoreHumanSeedDecay();
-            return;
-        }
-
-        if (!actual.SequenceEqual(patch.Original))
-        {
-            throw new InvalidOperationException(
-                $"Unexpected bytes for {patch.Name}. " +
-                $"Actual: {BitConverter.ToString(actual)}");
-        }
-
-        humanSeedFrozen = true;
-
-        try
-        {
-            WriteCode(
-                address,
-                patch.Original,
-                patch.Enabled);
-
-            Console.WriteLine("Unlimited human seed lifetime: ON");
-        }
-        catch
-        {
-            RestoreHumanSeedDecay();
-            throw;
-        }
-    }
-
-    private void RestoreHumanSeedDecay()
-    {
-        if (!humanSeedFrozen)
-            return;
-
-        try
-        {
-            if (!process.HasExited)
-            {
-                var patch = HumanSeedDecayPatch;
-                long address = image + patch.Rva;
-
-                byte[] actual = Read(
-                    address,
-                    patch.Original.Length);
-
-                if (actual.SequenceEqual(patch.Enabled))
-                {
-                    WriteCode(
-                        address,
-                        patch.Enabled,
-                        patch.Original);
-                }
-                else if (!actual.SequenceEqual(patch.Original))
-                {
-                    throw new InvalidOperationException(
-                        "Unexpected human seed decay bytes.");
-                }
-            }
-
-            humanSeedFrozen = false;
-
-            Console.WriteLine("Unlimited human seed lifetime: OFF");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(
-                $"Could not restore human seed decay: {ex.Message}");
-        }
-    }
-
 
     private void RestoreFreeCraft()
     {
@@ -3446,7 +3408,7 @@ internal sealed class Game : IDisposable
     private (long Address, float Value, float Max)
         Attribute(Context c, byte id)
     {
-        long map = c.Survival + 0x240;
+        long map = c.Survival + 0x248;
         long data = Ptr(map);
 
         int count = I32(map + 8);
@@ -3529,14 +3491,14 @@ internal sealed class Game : IDisposable
 
     private void Refill(Context c, byte id)
     {
-        long data = Ptr(c.Survival + 0x240);
+        long data = Ptr(c.Survival + 0x248);
 
         var a = Attribute(c, id);
 
         if (GetCharacterOrDriver(c.Controller) != c.Pawn ||
-            Ptr(c.Pawn + 0x698) != c.Survival ||
-            Ptr(c.Survival + 0x240) != data ||
-            Byte(a.Address - 8) != id)
+             Ptr(c.Pawn + 0x6A8) != c.Survival ||
+             Ptr(c.Survival + 0x248) != data ||
+             Byte(a.Address - 8) != id)
         {
             throw new InvalidOperationException(
                 "Health allocation or player changed; retrying.");
@@ -3563,7 +3525,7 @@ internal sealed class Game : IDisposable
     private (long Address, double Value, double Max)
         Battery(Context c)
     {
-        long module = Ptr(c.Pawn + 0x6C8);
+        long module = Ptr(c.Pawn + 0x6D8);
 
         if (!IsA(module, ModuleClass))
         {
@@ -3573,8 +3535,8 @@ internal sealed class Game : IDisposable
 
         long vtable = Ptr(module);
 
-        if (Ptr(vtable + 0x548) != image + 0x554D6F0 ||
-            Ptr(vtable + 0x588) != image + 0x554A640)
+        if (Ptr(vtable + 0x548) != image + 0x05E5F360 ||
+            Ptr(vtable + 0x588) != image + 0x05E5CD50)
         {
             throw new InvalidOperationException(
                 "Unsupported player energy module layout.");
@@ -3669,7 +3631,7 @@ internal sealed class Game : IDisposable
 
     private void RefillBattery(Context c)
     {
-        long module = Ptr(c.Pawn + 0x6C8);
+        long module = Ptr(c.Pawn + 0x6D8);
 
         if (!Pointer(module))
         {
@@ -3682,7 +3644,7 @@ internal sealed class Game : IDisposable
         var b = Battery(c);
 
         if (GetCharacterOrDriver(c.Controller) != c.Pawn ||
-            Ptr(c.Pawn + 0x6C8) != module ||
+            Ptr(c.Pawn + 0x6D8) != module ||
             Ptr(module + 0x920) != data ||
             Byte(b.Address - 8) != ElectricityResource)
         {
@@ -3712,16 +3674,8 @@ internal sealed class Game : IDisposable
             "========== TRAINER DIAGNOSTICS ==========");
 
         Console.WriteLine(
-          $"Free & instant crafting: " +
-          (appliedCraft.Count == 0
-              ? "OFF"
-              : appliedCraft.Count == FreeCraftPatches.Length
-                  ? "ON"
-                  : "PARTIAL"));
-
-            Console.WriteLine(
-                $"Unlimited human seed lifetime: " +
-                $"{(humanSeedFrozen ? "ON" : "OFF")}");
+            $"Free crafting: " +
+            $"{(appliedCraft.Count == 0 ? "OFF" : "ON")}");
 
         var c = Live();
 
@@ -3803,6 +3757,13 @@ internal sealed class Game : IDisposable
         }
 
         PrintBoatStatus(c);
+
+        Console.WriteLine($"Human seed lifetime frozen: {humanSeedFrozen}");
+        foreach (int id in WeatherPatches.Keys)
+            Console.WriteLine($"Weather option {id}: " +
+                (appliedWeather.TryGetValue(id, out var patches) &&
+                 patches.Count == WeatherPatches[id].Length
+                    ? "ON" : "OFF"));
     }
 
     // =========================================================
